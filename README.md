@@ -1,111 +1,173 @@
-# 🎬 Movie Explorer
+<div align="center">
 
-A modern movie discovery application built with **React**, **TypeScript**, and the **TMDB API**. Search for movies, explore detailed information, discover related titles, and save your favorites for later.
+# Movie Explorer
 
-## ✨ Features
+A responsive movie discovery application built with React, TypeScript, and Tailwind CSS.
 
-- 🔍 Search movies by title
-- 🎥 View detailed movie information
-- ⭐ Browse movie recommendations
-- ❤️ Save favorite movies
-- 📱 Responsive design
-- ⚡ Fast and smooth user experience
-- 🌐 Offline detection with user-friendly messages
-- ⏳ Loading and error states
+**Search for movies, explore cast and crew details, discover recommendations, and save your favorite titles.**
 
-## 🛠️ Built With
+[Live Demo](https://movieexplorerbym.netlify.app/)
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Context API
-- useReducer
-- Custom Hooks
-- TMDB API
+</div>
 
-## 🚀 Getting Started
+---
 
-### Clone the repository
+## Overview
 
-```bash
-git clone https://github.com/your-username/movie-explorer.git
+Movie Explorer is a single-page application that allows users to search for movies and explore detailed information about each title. It uses The Movie Database (TMDB) API to retrieve search results, movie information, credits, and recommendations.
+
+The interface includes a responsive movie catalogue, dedicated movie details view, and a saved-movies page. Shared application state is managed with React Context and `useReducer`.
+
+## Features
+
+### Movie search and discovery
+- Search movies by title using the TMDB API.
+- Display search results in a responsive grid.
+- Show loading, error, offline, and no-results states.
+- Display movie posters and backdrop imagery.
+
+### Movie details
+- View movie overview, release date, runtime, and rating.
+- Display genres, director, writer, and selected cast members.
+- Explore recommended movies.
+- Navigate between the search results and movie details.
+
+### Saved movies
+- Save and unsave movies using a bookmark control.
+- View saved titles on a dedicated page.
+- Remove individual saved movies or clear the saved list.
+
+### User experience
+- Responsive layouts for mobile and desktop.
+- Sidebar navigation between Home and Saved Movies.
+- Loading indicators and toast notifications.
+- Horizontal carousel for recommended movies.
+- Dark interface with reusable movie and information components.
+
+## Tech Stack
+
+| Area | Technologies |
+|---|---|
+| UI | React 19 |
+| Language | TypeScript |
+| Build tool | Vite |
+| Styling | Tailwind CSS 4 |
+| State management | React Context API, `useReducer` |
+| API | TMDB REST API |
+| Notifications | React Hot Toast |
+| Icons | React Icons |
+
+## Application Architecture
+
+The project separates shared state, API communication, reusable UI, and page-level components.
+
+- **Movie Context:** provides shared movie state and dispatch throughout the application.
+- **Reducer:** handles search lifecycle, query updates, selected movie details, saved movies, and current page state.
+- **API service:** contains functions for movie search and movie details/recommendations requests.
+- **Custom hook:** `useMovieDetails` coordinates loading movie details and updating application state.
+- **Pages and components:** separate Home, Movie Details, and Saved Movies views from reusable cards, navigation, search, and loading components.
+
+## Project Structure
+
+```text
+src/
+├── assets/          # Static image assets
+├── components/      # Search, movie cards, sidebar, loaders, and UI
+├── context/         # Movie Context and reducer
+├── hooks/           # Custom hooks
+├── pages/           # Home, Movie Details, Saved Movies
+├── services/        # TMDB API requests
+├── types/           # TypeScript interfaces and actions
+├── utils/           # Date formatting utilities
+├── App.tsx
+├── index.css
+└── main.tsx
 ```
 
-### Navigate to the project
+## Getting Started
+
+### Prerequisites
+- Node.js
+- npm
+- A TMDB API Read Access Token
+
+### 1. Clone the repository
 
 ```bash
+git clone <your-repository-url>
 cd movie-explorer
 ```
 
-### Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Create a `.env` file
+### 3. Configure the TMDB API token
+
+Create a `.env` file in the project root:
 
 ```env
-VITE_TMDB_TOKEN=your_tmdb_access_token
+VITE_TMDB_TOKEN=your_tmdb_api_read_access_token
 ```
 
-You can get your API token from the TMDB website.
+Get an API Read Access Token from your TMDB account settings. The application reads this variable in `src/services/movieApi.ts`.
 
-### Start the development server
+**Security note:** Vite exposes variables prefixed with `VITE_` in the client-side bundle. Use a TMDB token intended for client-side use, and do not put private server credentials or unrelated secrets in `VITE_` variables.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-## 📁 Project Structure
+Open the local URL provided by Vite.
 
-```text
-src/
-│
-├── components/
-├── context/
-├── hooks/
-├── pages/
-├── services/
-├── types/
-├── utils/
-└── assets/
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Run TypeScript build checks and create the production bundle |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+
+## Deployment
+
+For deployment on Netlify or another Vite-compatible hosting provider, add the following environment variable in the project’s deployment settings:
+
+```env
+VITE_TMDB_TOKEN=your_tmdb_api_read_access_token
 ```
 
-## 💡 What I Learned
+Then trigger a new deployment so the variable is included in the build.
 
-During this project I practiced:
+## Current Limitations
 
-- React Context API
-- useReducer for state management
-- Creating reusable custom hooks
-- Fetching data from REST APIs
-- Error handling
-- Loading states
-- TypeScript typing
-- Responsive UI with Tailwind CSS
-- Working with async/await
+- Saved movies are stored in React application state and are not persisted after a page refresh.
+- Search is based on movie titles; genre filtering and pagination are not implemented.
+- Sidebar items such as Top Rated, Popular, Now Playing, and Settings are currently marked as coming soon.
+- The application uses TMDB data and requires a valid API token and an internet connection.
 
-## 🔮 Future Improvements
+## What I Practiced
 
-- User authentication
-- Pagination
-- Infinite scrolling
-- Filter by genre
-- Dark mode
-- Watchlist synchronization
-- Trailer support
-- Search history
+- Managing shared state with React Context and `useReducer`.
+- Defining typed state, actions, and API response models with TypeScript.
+- Fetching data from a REST API with `async`/`await` and `Promise.all`.
+- Building reusable components and a custom hook.
+- Handling loading, error, offline, and empty states.
+- Creating responsive layouts with Tailwind CSS.
+- Coordinating page-level views through shared application state.
 
-## 👋 About Me
+## Live Demo
 
-Hi, I'm **Massomeh Sh**, a Frontend Developer passionate about building modern, responsive, and user-friendly web applications using React and TypeScript. I'm continuously learning and improving my skills by building real-world projects.
+[https://movieexplorerbym.netlify.app/](https://movieexplorerbym.netlify.app/)
 
-## 🤝 Contributing
+---
 
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
+<div align="center">
 
-## 📄 License
+Built with React, TypeScript, and TMDB.
 
-This project is licensed under the MIT License.
+</div>
